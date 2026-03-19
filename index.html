@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heart Save - Conectando Causas no Brasil</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+        :root {
+            --ong-primary: #10b981; 
+            --ong-dark: #064e3b;
+            --ong-bg: #f8fafc;
+        }
+        .hero-pattern {
+            background: linear-gradient(135deg, #064e3b 0%, #10b981 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-pattern::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0; left: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .transition-soft {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .hidden-section {
+            display: none;
+        }
+        .active-link {
+            color: var(--ong-primary) !important;
+            border-bottom: 2px solid var(--ong-primary);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+
+    <!-- Navegação -->
+    <nav class="bg-white/90 backdrop-blur-md border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-2 cursor-pointer group" onclick="showSection('home')">
+                <div class="bg-emerald-600 p-2 rounded-lg group-hover:scale-110 transition-soft">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 21l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.18L12 21z" />
+                    </svg>
+                </div>
+                <h1 class="text-xl font-bold tracking-tight text-emerald-900 uppercase">Heart<span class="text-emerald-500">Save</span></h1>
+            </div>
+            
+            <div class="hidden md:flex items-center space-x-8 text-sm font-semibold">
+                <button onclick="showSection('home')" id="nav-home" class="hover:text-emerald-600 transition-soft py-1">Início</button>
+                <button onclick="showSection('ongs')" id="nav-ongs" class="hover:text-emerald-600 transition-soft py-1">Projetos</button>
+                <button onclick="showSection('cadastro')" class="bg-emerald-600 text-white px-6 py-2.5 rounded-full hover:bg-emerald-700 transition-soft shadow-lg shadow-emerald-100">
+                    Registrar ONG
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home -->
+    <section id="home">
+        <div class="hero-pattern py-28 px-6 text-white">
+            <div class="max-w-4xl mx-auto text-center relative z-10">
+                <h2 class="text-5xl md:text-6xl font-extrabold mb-6 tracking-tight">Onde a ajuda encontra a esperança.</h2>
+                <p class="text-lg md:text-xl mb-10 text-emerald-50 opacity-90 max-w-2xl mx-auto">
+                    A Heart Save é uma ponte transparente entre doadores generosos e instituições brasileiras que mudam o mundo todos os dias.
+                </p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <button onclick="showSection('ongs')" class="bg-white text-emerald-700 font-bold py-4 px-10 rounded-full hover:shadow-2xl hover:-translate-y-1 transition-soft">
+                        Explorar Causas
+                    </button>
+                    <button onclick="showSection('cadastro')" class="bg-emerald-900/30 border border-white/20 backdrop-blur-sm text-white font-bold py-4 px-10 rounded-full hover:bg-emerald-900/50 transition-soft">
+                        Cadastrar Instituição
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Estatísticas -->
+        <div class="max-w-7xl mx-auto -mt-12 px-6 grid md:grid-cols-3 gap-6 relative z-20">
+            <div class="bg-white p-8 rounded-3xl shadow-xl border border-slate-100 text-center">
+                <p class="text-4xl font-bold text-emerald-600 mb-1" id="stat-count-ongs">0</p>
+                <p class="text-slate-500 font-semibold uppercase text-xs tracking-widest">ONGs Ativas</p>
+            </div>
+            <div class="bg-white p-8 rounded-3xl shadow-xl border border-slate-100 text-center">
+                <p class="text-4xl font-bold text-emerald-600 mb-1" id="stat-total-donations">R$ 0</p>
+                <p class="text-slate-500 font-semibold uppercase text-xs tracking-widest">Total Arrecadado</p>
+            </div>
+            <div class="bg-white p-8 rounded-3xl shadow-xl border border-slate-100 text-center">
+                <p class="text-4xl font-bold text-emerald-600 mb-1">15k</p>
+                <p class="text-slate-500 font-semibold uppercase text-xs tracking-widest">Vidas Impactadas</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lista de ONGs -->
+    <section id="ongs" class="hidden-section max-w-7xl mx-auto py-20 px-6">
+        <div class="flex flex-col md:flex-row justify-between items-center mb-12 gap-6">
+            <div>
+                <h2 class="text-3xl font-bold text-slate-900">Causas Urgentes</h2>
+                <p class="text-slate-500">Escolha um projeto nacional para apoiar hoje.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+                <button onclick="filtrar('Tudo')" class="filtro-btn px-4 py-2 rounded-full bg-emerald-100 text-emerald-700 text-sm font-bold border border-emerald-200">Tudo</button>
+                <button onclick="filtrar('Saúde')" class="filtro-btn px-4 py-2 rounded-full bg-white text-slate-600 text-sm font-bold border border-slate-200 hover:border-emerald-500">Saúde</button>
+                <button onclick="filtrar('Animais')" class="filtro-btn px-4 py-2 rounded-full bg-white text-slate-600 text-sm font-bold border border-slate-200 hover:border-emerald-500">Animais</button>
+                <button onclick="filtrar('Educação')" class="filtro-btn px-4 py-2 rounded-full bg-white text-slate-600 text-sm font-bold border border-slate-200 hover:border-emerald-500">Educação</button>
+            </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="lista-ongs">
+            <!-- Renderizado via JS -->
+        </div>
+    </section>
+
+    <!-- Cadastro -->
+    <section id="cadastro" class="hidden-section max-w-4xl mx-auto py-20 px-6">
+        <div class="bg-white p-10 rounded-[2.5rem] shadow-2xl border border-slate-100">
+            <h2 class="text-3xl font-bold text-slate-900 mb-2">Cadastre sua Instituição</h2>
+            <p class="text-slate-500 mb-8">Comece a receber doações de todo o Brasil com total transparência.</p>
+            
+            <form id="form-cadastro" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="md:col-span-2">
+                    <label class="block text-sm font-bold text-slate-700 mb-2">Nome da ONG / Instituição</label>
+                    <input type="text" id="nome-ong" placeholder="Ex: Instituto Vida Brasil" class="w-full p-4 bg-slate-50 border border-slate-200 rounded-2xl outline-none focus:border-emerald-500 transition-soft" required>
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-2">Categoria</label>
+                    <select id="categoria-ong" class="w-full p-4 bg-slate-50 border border-slate-200 rounded-2xl outline-none focus:border-emerald-500 transition-soft">
+                        <option>Saúde</option>
+                        <option>Animais</option>
+                        <option>Educação</option>
+                        <option>Meio Ambiente</option>
+                        <option>Cultura</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-2">Meta Financeira (R$)</label>
+                    <input type="number" id="meta-ong" placeholder="Ex: 10000" class="w-full p-4 bg-slate-50 border border-slate-200 rounded-2xl outline-none focus:border-emerald-500 transition-soft" required>
+                </div>
+                <div class="md:col-span-2">
+                    <label class="block text-sm font-bold text-slate-700 mb-2">Descrição da Causa</label>
+                    <textarea id="desc-ong" placeholder="Como esse valor ajudará o seu projeto?" class="w-full p-4 bg-slate-50 border border-slate-200 rounded-2xl h-32 outline-none focus:border-emerald-500 transition-soft resize-none" required></textarea>
+                </div>
+                <button type="submit" class="md:col-span-2 bg-emerald-600 text-white font-bold py-4 rounded-2xl hover:bg-emerald-700 transition-soft shadow-lg shadow-emerald-100 uppercase tracking-widest text-sm">
+                    Finalizar Cadastro
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Modal Doação -->
+    <div id="modal-doacao" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden flex items-center justify-center z-[100] p-4">
+        <div class="bg-white p-10 rounded-[2.5rem] max-w-md w-full shadow-2xl scale-95 transition-all duration-300" id="modal-content">
+            <h3 class="text-2xl font-bold text-slate-900 mb-1">Fazer Doação</h3>
+            <p id="nome-ong-doacao" class="text-emerald-600 font-bold mb-6"></p>
+            
+            <div class="space-y-4">
+                <div class="grid grid-cols-3 gap-2">
+                    <button onclick="setValor(20)" class="p-3 border-2 border-slate-100 rounded-xl hover:border-emerald-500 hover:text-emerald-600 font-bold transition-soft">R$ 20</button>
+                    <button onclick="setValor(50)" class="p-3 border-2 border-slate-100 rounded-xl hover:border-emerald-500 hover:text-emerald-600 font-bold transition-soft">R$ 50</button>
+                    <button onclick="setValor(100)" class="p-3 border-2 border-slate-100 rounded-xl hover:border-emerald-500 hover:text-emerald-600 font-bold transition-soft">R$ 100</button>
+                </div>
+                <div class="relative">
+                    <span class="absolute left-4 top-1/2 -translate-y-1/2 font-bold text-slate-400 text-lg">R$</span>
+                    <input type="number" id="valor-input" placeholder="Outro valor" class="w-full p-4 pl-12 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-emerald-500 font-bold text-lg">
+                </div>
+                <div class="flex gap-3 pt-4">
+                    <button onclick="fecharModal()" class="flex-1 bg-slate-100 py-4 rounded-xl font-bold text-slate-500 hover:bg-slate-200 transition-soft">Voltar</button>
+                    <button onclick="confirmarDoacao()" class="flex-1 bg-emerald-600 text-white py-4 rounded-xl font-bold hover:bg-emerald-700 shadow-lg shadow-emerald-100 transition-soft">Confirmar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="fixed bottom-10 left-1/2 -translate-x-1/2 bg-slate-900 text-white px-8 py-4 rounded-full shadow-2xl flex items-center gap-3 opacity-0 pointer-events-none transition-all duration-500 translate-y-10 z-[200]">
+        <span id="toast-text" class="text-sm font-bold">Ação concluída com sucesso!</span>
+    </div>
+
+    <footer class="bg-white border-t border-slate-200 py-12 px-6 mt-20">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center text-center md:text-left gap-6">
+            <div>
+                <h4 class="font-bold text-emerald-900 tracking-tighter uppercase">Heart Save Brasil</h4>
+                <p class="text-slate-400 text-sm">© 2024 - Transparência e Solidariedade.</p>
+            </div>
+            <div class="flex gap-6 text-sm font-bold text-slate-500 uppercase tracking-widest">
+                <a href="#" class="hover:text-emerald-600">Ajuda</a>
+                <a href="#" class="hover:text-emerald-600">Privacidade</a>
+                <a href="#" class="hover:text-emerald-600">Termos</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let ongSelecionadaId = null;
+
+        const formatMoeda = (valor) => {
+            return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(valor);
+        };
+
+        const ongsPadrao = [
+            { id: 1, nome: "Médicos da Floresta", desc: "Assistência médica para comunidades ribeirinhas e indígenas na Amazônia.", cat: "Saúde", arrecadado: 4500, meta: 15000 },
+            { id: 2, nome: "Resgate Pet SP", desc: "Abrigo e reabilitação para cães e gatos resgatados de maus-tratos em São Paulo.", cat: "Animais", arrecadado: 12800, meta: 12000 },
+            { id: 3, nome: "Futuro Tech", desc: "Inclusão digital para jovens periféricos através de cursos de programação.", cat: "Educação", arrecadado: 3200, meta: 25000 }
+        ];
+
+        let ongs = JSON.parse(localStorage.getItem('heartsave_br_ongs')) || ongsPadrao;
+        let totalGlobal = parseFloat(localStorage.getItem('heartsave_br_total')) || 20500;
+
+        function salvarDados() {
+            localStorage.setItem('heartsave_br_ongs', JSON.stringify(ongs));
+            localStorage.setItem('heartsave_br_total', totalGlobal.toString());
+            atualizarStats();
+        }
+
+        function atualizarStats() {
+            document.getElementById('stat-count-ongs').innerText = ongs.length;
+            document.getElementById('stat-total-donations').innerText = formatMoeda(totalGlobal);
+        }
+
+        function showSection(id) {
+            document.querySelectorAll('section').forEach(s => s.classList.add('hidden-section'));
+            document.getElementById(id).classList.remove('hidden-section');
+            
+            document.querySelectorAll('nav button').forEach(b => b.classList.remove('active-link'));
+            const navBtn = document.getElementById('nav-' + id);
+            if(navBtn) navBtn.classList.add('active-link');
+
+            if(id === 'ongs') renderizarOngs();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderizarOngs(filtro = 'Tudo') {
+            const container = document.getElementById('lista-ongs');
+            container.innerHTML = '';
+
+            const ongsFiltradas = filtro === 'Tudo' ? ongs : ongs.filter(o => o.cat === filtro);
+
+            ongsFiltradas.forEach(ong => {
+                const progresso = Math.min(Math.round((ong.arrecadado / ong.meta) * 100), 100);
+                const card = `
+                    <div class="bg-white rounded-[2rem] p-8 border border-slate-100 shadow-xl shadow-slate-200/50 flex flex-col group hover:-translate-y-2 transition-soft">
+                        <div class="flex justify-between items-start mb-6">
+                            <span class="text-[10px] font-bold uppercase tracking-widest px-3 py-1 bg-emerald-50 text-emerald-600 rounded-full border border-emerald-100">${ong.cat}</span>
+                            <span class="text-xs font-bold text-slate-400">#${ong.id.toString().slice(-4)}</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">${ong.nome}</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed mb-8 flex-grow">${ong.desc}</p>
+                        
+                        <div class="mb-6">
+                            <div class="flex justify-between text-xs font-bold mb-2">
+                                <span class="text-emerald-600">${formatMoeda(ong.arrecadado)}</span>
+                                <span class="text-slate-400">Meta: ${formatMoeda(ong.meta)}</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                                <div class="bg-emerald-500 h-full rounded-full transition-all duration-1000" style="width: ${progresso}%"></div>
+                            </div>
+                        </div>
+
+                        <button onclick="abrirDoacao(${ong.id})" class="w-full bg-slate-900 text-white py-4 rounded-xl font-bold uppercase tracking-widest text-xs hover:bg-emerald-600 transition-soft">
+                            Contribuir Agora
+                        </button>
+                    </div>
+                `;
+                container.innerHTML += card;
+            });
+        }
+
+        function filtrar(cat) {
+            renderizarOngs(cat);
+            document.querySelectorAll('.filtro-btn').forEach(b => {
+                if(b.innerText === cat) {
+                    b.classList.add('bg-emerald-100', 'text-emerald-700', 'border-emerald-200');
+                    b.classList.remove('bg-white', 'text-slate-600', 'border-slate-200');
+                } else {
+                    b.classList.remove('bg-emerald-100', 'text-emerald-700', 'border-emerald-200');
+                    b.classList.add('bg-white', 'text-slate-600', 'border-slate-200');
+                }
+            });
+        }
+
+        document.getElementById('form-cadastro').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nova = {
+                id: Date.now(),
+                nome: document.getElementById('nome-ong').value,
+                cat: document.getElementById('categoria-ong').value,
+                meta: parseFloat(document.getElementById('meta-ong').value),
+                desc: document.getElementById('desc-ong').value,
+                arrecadado: 0
+            };
+            ongs.push(nova);
+            salvarDados();
+            this.reset();
+            showToast("Sua instituição foi registrada com sucesso!");
+            showSection('ongs');
+        });
+
+        function abrirDoacao(id) {
+            const ong = ongs.find(o => o.id === id);
+            ongSelecionadaId = id;
+            document.getElementById('nome-ong-doacao').innerText = ong.nome;
+            document.getElementById('modal-doacao').classList.remove('hidden');
+            setTimeout(() => {
+                document.getElementById('modal-content').classList.remove('scale-95', 'opacity-0');
+            }, 10);
+        }
+
+        function fecharModal() {
+            document.getElementById('modal-content').classList.add('scale-95');
+            setTimeout(() => {
+                document.getElementById('modal-doacao').classList.add('hidden');
+                document.getElementById('valor-input').value = '';
+            }, 200);
+        }
+
+        function setValor(v) { document.getElementById('valor-input').value = v; }
+
+        function confirmarDoacao() {
+            const valor = parseFloat(document.getElementById('valor-input').value);
+            if(!valor || valor <= 0) {
+                showToast("Por favor, insira um valor válido.");
+                return;
+            }
+            
+            const index = ongs.findIndex(o => o.id === ongSelecionadaId);
+            ongs[index].arrecadado += valor;
+            totalGlobal += valor;
+            
+            salvarDados();
+            fecharModal();
+            renderizarOngs();
+            showToast(`Incrível! Sua doação de ${formatMoeda(valor)} foi confirmada.`);
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            document.getElementById('toast-text').innerText = msg;
+            t.classList.remove('opacity-0', 'translate-y-10', 'pointer-events-none');
+            setTimeout(() => {
+                t.classList.add('opacity-0', 'translate-y-10', 'pointer-events-none');
+            }, 4000);
+        }
+
+        atualizarStats();
+        showSection('home');
+    </script>
+</body>
+</html>
